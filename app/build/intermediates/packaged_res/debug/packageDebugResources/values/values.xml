@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CitoyenConnect</string>
+    <string name="gcm_defaultSenderId" translatable="false">738338781487</string>
+    <string name="google_api_key" translatable="false">AIzaSyDi2O3_l-Uly_-3o8H--H9s-CIn9PfqZls</string>
+    <string name="google_app_id" translatable="false">1:738338781487:android:512b9a3790e3618ab189da</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDi2O3_l-Uly_-3o8H--H9s-CIn9PfqZls</string>
+    <string name="google_storage_bucket" translatable="false">citoyenconnect-18d2e.firebasestorage.app</string>
+    <string name="project_id" translatable="false">citoyenconnect-18d2e</string>
+    <style name="Theme.CitoyenConnect" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#1565C0</item>
+        <item name="colorPrimaryDark">#0D47A1</item>
+        <item name="colorAccent">#FF6F00</item>
+    </style>
+</resources>

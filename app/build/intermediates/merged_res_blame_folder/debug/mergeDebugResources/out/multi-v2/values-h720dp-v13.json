@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.tonnom.citoyenconnect.app-mergeDebugResources-84:/values-h720dp-v13/values-h720dp-v13.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\bmd\\.gradle\\caches\\transforms-4\\e32fb40fd6574267349b4bc3541c7b53\\transformed\\appcompat-1.6.1\\res\\values-h720dp-v13\\values-h720dp-v13.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "66",
+                        "endOffsets": "117"
+                    }
+                }
+            ]
+        }
+    ]
+}

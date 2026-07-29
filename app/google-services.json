@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "738338781487",
+    "project_id": "citoyenconnect-18d2e",
+    "storage_bucket": "citoyenconnect-18d2e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:738338781487:android:512b9a3790e3618ab189da",
+        "android_client_info": {
+          "package_name": "com.tonnom.citoyenconnect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDi2O3_l-Uly_-3o8H--H9s-CIn9PfqZls"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
