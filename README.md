@@ -1,134 +1,280 @@
-CitoyenConnect
+# 📱 CitoyenConnect
 
 Application mobile Android native de participation citoyenne permettant aux citoyens de signaler des incidents affectant leur cadre de vie (voirie, éclairage public, ordures, inondations, insécurité, etc.) et de suivre en temps réel leur traitement par les services compétents.
 
-Projet réalisé dans le cadre du Master 1 MICDA (P8) — Programmation native d'applications mobiles — Année universitaire 2025-2026.
+---
 
-Auteure : Oumou Khairy Gaye
-Type de projet : individuel
-Durée : 15 jours
+## Informations sur le projet
 
-Table des matières
-Contexte
-Fonctionnalités
-Stack technique
-Architecture
-Structure du projet
-Base de données
-Installation
-Utilisation
-Captures d'écran
-Limites connues et améliorations futures
-Documentation complémentaire
-Contexte
+- **Projet :** CitoyenConnect
+- **Formation :** Master 1 MICDA (P8)
+- **Module :** Programmation native d'applications mobiles
+- **Année universitaire :** 2025-2026
+- **Auteure :** Oumou Khairy Gaye
+- **Type de projet :** Individuel
+- **Durée :** 15 jours
 
-Dans de nombreuses collectivités territoriales, les citoyens sont confrontés à divers problèmes affectant leur cadre de vie, mais les mécanismes de remontée de ces informations restent souvent peu structurés. CitoyenConnect propose une solution numérique pour faciliter les échanges entre citoyens et services compétents, dans une logique de transformation numérique des collectivités.
+---
 
-Fonctionnalités
-Espace citoyen
-Création de compte et authentification par e-mail / mot de passe (Firebase Authentication)
-Signalement d'un incident avec : description libre, catégorie, niveau de priorité, photo prise depuis l'application, géolocalisation automatique
-Consultation de l'état d'avancement de ses propres signalements (Reçu, En cours, Résolu, Clos)
-Réception de notifications lors d'un changement de statut
-Historique personnel de tous les signalements effectués
-Espace administrateur
-Authentification dédiée et totalement séparée de l'espace citoyen (compte administrateur unique)
-Consultation de l'ensemble des incidents remontés par les citoyens
-Modification du statut d'un incident
-Affectation de chaque incident à un service compétent
-Gestion des catégories d'incidents (ajout et suppression)
-Statistiques : total d'incidents, répartition par statut, répartition par catégorie
-Tableau de bord cartographique affichant la position géographique de chaque incident
-Fonctionnalités innovantes
-Mode hors ligne avec synchronisation automatique : chaque signalement est d'abord enregistré localement (Room), garantissant son enregistrement même sans connexion. Une tâche planifiée (WorkManager) synchronise automatiquement les signalements en attente dès qu'une connexion est disponible.
-Tableau de bord cartographique des incidents : l'espace administrateur intègre une carte interactive (OpenStreetMap via osmdroid) affichant l'ensemble des incidents géolocalisés.
-Stack technique
-Élément	Technologie
-Langage	Kotlin
-Environnement	Android Studio
-Architecture logicielle	MVVM
-Interface utilisateur	Jetpack Compose (Material 3)
-Base de données locale	Room
-Communication réseau	Retrofit
-Authentification	Firebase Authentication
-Notifications	Firebase Cloud Messaging / notifications locales
-Cartographie	OpenStreetMap (osmdroid)
-Injection de dépendances	Hilt
-Tâches planifiées	WorkManager
-Navigation	Navigation Compose
-Chargement d'images	Coil
-Architecture
+# Table des matières
 
-L'application suit une architecture MVVM en 4 couches :
+- Contexte
+- Fonctionnalités
+- Stack technique
+- Architecture
+- Structure du projet
+- Base de données
+- Installation
+- Utilisation
+- Captures d'écran
+- Limites connues
+- Améliorations futures
+- Documentation complémentaire
 
-Présentation (UI) : écrans Jetpack Compose et navigation entre eux
-ViewModel : expose l'état de chaque écran sous forme de StateFlow et relaie les actions utilisateur
-Métier (Repository) : IncidentRepository et CategoryRepository centralisent la logique d'accès aux données
-Données : Room pour la persistance locale, Retrofit pour la communication avec l'API distante
+---
 
-Le détail complet est disponible dans le diagramme d'architecture.
+# Contexte
 
-Structure du projet
+Dans de nombreuses collectivités territoriales, les citoyens rencontrent quotidiennement divers problèmes affectant leur cadre de vie (routes dégradées, éclairage public défectueux, dépôts d'ordures, inondations, etc.). Les mécanismes actuels de remontée de ces informations sont souvent lents et peu structurés.
 
-Dossier racine : app/src/main/java/com/tonnom/citoyenconnect/
+**CitoyenConnect** propose une solution mobile permettant de faciliter les échanges entre les citoyens et les services compétents afin d'améliorer la gestion des incidents.
 
-data/local/entity : IncidentEntity, CategoryEntity
-data/local/dao : IncidentDao, CategoryDao
-data/local/AppDatabase.kt
-data/remote/api : IncidentApiService (Retrofit)
-data/remote/dto : IncidentDto
-data/repository : IncidentRepository, CategoryRepository
-data/SyncWorker.kt : synchronisation en arrière-plan (WorkManager)
-data/CitoyenFirebaseMessagingService.kt
-data/Mappers.kt
-di : DatabaseModule, NetworkModule, FirebaseModule
-domain/model : Incident
-ui/auth : HomeScreen, LoginScreen, RegisterScreen, AuthViewModel
-ui/citoyen : ReportIncidentScreen, IncidentListScreen, PhotoUtils, LocationUtils
-ui/admin : AdminLoginScreen, AdminIncidentListScreen, MapDashboardScreen, StatsScreen, CategoryManagementScreen
-ui/navigation : NavGraph
-ui/theme : thème Material 3
-viewmodel : IncidentViewModel, AdminViewModel, CategoryViewModel, StatsViewModel
-CitoyenConnectApp.kt
-MainActivity.kt
-Base de données
+---
 
-La base locale (Room) comprend deux tables principales :
+# Fonctionnalités
 
-incidents : id, userId, description, category, priority, photoPath, latitude, longitude, status, assignedService, createdAt, isSynced
-categories : id, name
+## 👤 Espace Citoyen
 
-Le détail complet est disponible dans le document dédié au schéma de la base de données.
+- Création de compte
+- Connexion sécurisée (Firebase Authentication)
+- Signalement d'un incident
+    - Description
+    - Catégorie
+    - Niveau de priorité
+    - Photo
+    - Géolocalisation automatique
+- Consultation de ses signalements
+- Suivi du statut
+    - Reçu
+    - En cours
+    - Résolu
+    - Clos
+- Réception des notifications
+- Historique des signalements
 
-Installation
+---
 
-Prérequis : Android Studio récent, un compte Firebase gratuit, JDK 17.
+## 👨‍💼 Espace Administrateur
 
-Cloner le dépôt
-Ouvrir le dossier racine du projet dans Android Studio (celui contenant settings.gradle.kts)
-Créer un projet Firebase, ajouter une application Android avec le nom de package com.tonnom.citoyenconnect, télécharger google-services.json et le placer dans le dossier app/
-Activer l'authentification par e-mail/mot de passe dans Firebase Authentication
-Créer manuellement un compte administrateur dans Firebase Authentication
-Laisser Android Studio synchroniser Gradle
-Créer un émulateur (Pixel 7, API 34 recommandé) et lancer l'application
-Utilisation
+- Connexion administrateur
+- Consultation de tous les incidents
+- Modification du statut
+- Affectation à un service compétent
+- Gestion des catégories
+- Tableau de bord statistique
+- Carte interactive des incidents
 
-À l'ouverture de l'application, deux parcours sont proposés :
+---
 
-Espace citoyen : créer un compte ou se connecter, puis signaler un incident ou consulter ses signalements passés
-Espace administrateur : se connecter avec le compte administrateur, puis gérer les incidents, la carte, les statistiques et les catégories
-Captures d'écran
+## 🚀 Fonctionnalités innovantes
 
-Voir le document dédié aux maquettes de l'application.
+### Mode hors ligne
 
-Limites connues et améliorations futures
-L'API REST distante (Retrofit) est configurée mais nécessite un backend réel pour une synchronisation complète en production
-Un seul compte administrateur est actuellement pris en charge
-Les notifications sont déclenchées localement ; une intégration complète avec un serveur FCM distant permettrait de notifier même application fermée
-Documentation complémentaire
-Cahier des charges
-Diagrammes UML (cas d'utilisation, classes, séquence)
-Diagramme d'architecture
-Maquettes de l'application
-Schéma de la base de données
-Rapport technique
+Les incidents sont enregistrés localement avec **Room** lorsqu'aucune connexion Internet n'est disponible.
+
+La synchronisation est réalisée automatiquement grâce à **WorkManager** dès que la connexion revient.
+
+### Carte interactive
+
+L'administrateur peut visualiser tous les incidents sur une carte grâce à **OpenStreetMap (osmdroid)**.
+
+---
+
+# Stack technique
+
+| Élément | Technologie |
+|---------|-------------|
+| Langage | Kotlin |
+| IDE | Android Studio |
+| Architecture | MVVM |
+| Interface | Jetpack Compose (Material 3) |
+| Base de données | Room |
+| API | Retrofit |
+| Authentification | Firebase Authentication |
+| Notifications | Firebase Cloud Messaging |
+| Cartographie | OpenStreetMap (osmdroid) |
+| Injection de dépendances | Hilt |
+| Synchronisation | WorkManager |
+| Navigation | Navigation Compose |
+| Images | Coil |
+
+---
+
+# Architecture
+
+L'application suit une architecture **MVVM** composée de quatre couches.
+
+### Présentation (UI)
+
+- Jetpack Compose
+- Navigation Compose
+
+### ViewModel
+
+- Gestion des états
+- Communication avec les Repository
+
+### Repository
+
+- IncidentRepository
+- CategoryRepository
+
+### Données
+
+- Room Database
+- Retrofit
+- Firebase Authentication
+
+---
+
+# Structure du projet
+
+```
+app/
+└── src/
+    └── main/
+        └── java/
+            └── com/tonnom/citoyenconnect/
+                ├── data/
+                │   ├── local/
+                │   ├── remote/
+                │   ├── repository/
+                │   └── SyncWorker.kt
+                │
+                ├── domain/
+                │
+                ├── di/
+                │
+                ├── ui/
+                │   ├── auth/
+                │   ├── citoyen/
+                │   ├── admin/
+                │   ├── navigation/
+                │   └── theme/
+                │
+                ├── viewmodel/
+                │
+                ├── CitoyenConnectApp.kt
+                └── MainActivity.kt
+```
+
+---
+
+# Base de données
+
+## Table **incidents**
+
+- id
+- userId
+- description
+- category
+- priority
+- photoPath
+- latitude
+- longitude
+- status
+- assignedService
+- createdAt
+- isSynced
+
+## Table **categories**
+
+- id
+- name
+
+---
+
+# Installation
+
+### Prérequis
+
+- Android Studio
+- JDK 17
+- Firebase
+- Android SDK
+
+### Étapes
+
+1. Cloner le dépôt.
+2. Ouvrir le projet dans Android Studio.
+3. Ajouter le fichier **google-services.json** dans le dossier **app/**.
+4. Configurer Firebase Authentication.
+5. Créer un compte administrateur.
+6. Synchroniser Gradle.
+7. Lancer l'application.
+
+---
+
+# Utilisation
+
+À l'ouverture de l'application, deux espaces sont proposés.
+
+### 👤 Espace Citoyen
+
+- Créer un compte
+- Se connecter
+- Signaler un incident
+- Consulter ses signalements
+
+### 👨‍💼 Espace Administrateur
+
+- Se connecter
+- Gérer les incidents
+- Consulter les statistiques
+- Gérer les catégories
+- Consulter la carte
+
+---
+
+# Captures d'écran
+
+Les captures d'écran et les maquettes sont disponibles dans le dossier **Documentation**.
+
+---
+
+# Limites connues
+
+- Backend REST non finalisé
+- Un seul administrateur
+- Notifications distantes non implémentées
+
+---
+
+# Améliorations futures
+
+- Gestion de plusieurs administrateurs
+- Synchronisation temps réel
+- Tableau de bord plus avancé
+- Chat entre citoyens et administration
+- Export PDF des statistiques
+
+---
+
+# Documentation complémentaire
+
+- Cahier des charges
+- Diagrammes UML
+- Diagramme d'architecture
+- Maquettes
+- Schéma de la base de données
+- Rapport technique
+
+---
+
+# Développé par
+
+**Oumou Khairy Gaye**
+
+Master 1 MICDA (P8)
+
+Année universitaire **2025-2026**
