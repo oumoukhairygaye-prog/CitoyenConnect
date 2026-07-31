@@ -70,7 +70,7 @@ Le détail complet est disponible dans le diagramme d'architecture.
 
 Structure du projet
 
-app/src/main/java/com/tonnom/citoyenconnect/
+Dossier racine : app/src/main/java/com/tonnom/citoyenconnect/
 
 data/local/entity : IncidentEntity, CategoryEntity
 data/local/dao : IncidentDao, CategoryDao
@@ -103,8 +103,6 @@ Le détail complet est disponible dans le document dédié au schéma de la base
 Installation
 
 Prérequis : Android Studio récent, un compte Firebase gratuit, JDK 17.
-
-Étapes :
 
 Cloner le dépôt
 Ouvrir le dossier racine du projet dans Android Studio (celui contenant settings.gradle.kts)
